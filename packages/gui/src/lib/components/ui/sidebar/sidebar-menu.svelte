@@ -1,16 +1,24 @@
 <script lang="ts">
-import { cn } from "$lib/utils";
+import { cn, type WithElementRef } from "$lib/utils.js";
+import type { HTMLAttributes } from "svelte/elements";
 
 let {
-  class: className = "",
+  ref = $bindable(null),
+  class: className,
   children,
   ...restProps
-}: {
-  class?: string;
-  children?: any;
-} = $props();
+}: WithElementRef<
+  HTMLAttributes<HTMLUListElement>,
+  HTMLUListElement
+> = $props();
 </script>
 
-<ul class={cn("space-y-1", className)} {...restProps}>
-  {@render children?.()}
+<ul
+	bind:this={ref}
+	data-slot="sidebar-menu"
+	data-sidebar="menu"
+	class={cn("flex w-full min-w-0 flex-col gap-1", className)}
+	{...restProps}
+>
+	{@render children?.()}
 </ul>

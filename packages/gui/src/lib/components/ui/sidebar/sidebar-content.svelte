@@ -1,16 +1,24 @@
 <script lang="ts">
-import { cn } from "$lib/utils";
+import type { HTMLAttributes } from "svelte/elements";
+import { cn, type WithElementRef } from "$lib/utils.js";
 
 let {
-  class: className = "",
+  ref = $bindable(null),
+  class: className,
   children,
   ...restProps
-}: {
-  class?: string;
-  children?: any;
-} = $props();
+}: WithElementRef<HTMLAttributes<HTMLElement>> = $props();
 </script>
 
-<div class={cn("flex-1 overflow-y-auto px-3 py-2", className)} {...restProps}>
-  {@render children?.()}
+<div
+	bind:this={ref}
+	data-slot="sidebar-content"
+	data-sidebar="content"
+	class={cn(
+		"flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+		className
+	)}
+	{...restProps}
+>
+	{@render children?.()}
 </div>
